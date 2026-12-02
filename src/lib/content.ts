@@ -24,7 +24,7 @@ export interface Scene {
 
 const STORE = 'https://tienda.cabrales.com';
 const SITE = 'https://www.cabrales.com';
-const BUY_SUPER = `${STORE}/productos/cafe-tostado-molido-super-cabrales/`;
+const MEETING_URL = 'https://calendar.app.google/fWfSwkGHmjWQB5H1A';
 const HISTORY = `${SITE}/sobre-cabrales/`;
 const SHOP = `${STORE}/cafe-molido/`;
 const EMAIL = 'cafe@cabrales.com';
@@ -37,27 +37,27 @@ const DEFAULT_SCENES: Omit<Scene, 'desktop' | 'mobile'>[] = [
     id: 'cafe', anchor: 'inicio', script: 'Café', title: 'Cabrales',
     kicker: 'Mar del Plata, desde 1941',
     description: 'Historia, pasión y familia en cada grano que tostamos.',
-    actions: [action('Ver productos', '#productos'), action('Nuestra historia', HISTORY)],
+    actions: [action('Ver productos', '#productos'), action('Nuestra historia', MEETING_URL)],
   },
   {
     id: 'molido', anchor: 'molido', script: 'Molido', title: 'para cada forma de preparar',
     kicker: '', description: 'Molido, en grano, cápsulas, instantáneo y en saquitos.',
-    actions: [action('Productos', '#productos')],
+    actions: [action('Productos', MEETING_URL)],
   },
   {
     id: 'super', anchor: 'super-cabrales', script: 'Súper', title: 'Cabrales',
     kicker: 'Café tostado molido', description: 'Una taza de carácter y con buen cuerpo.',
-    actions: [action('Comprar', BUY_SUPER), action('Ver más', `${SITE}/productos/cafe-tostado-molido-super-cabrales-x-500-grs`)],
+    actions: [action('Comprar', MEETING_URL), action('Ver más', MEETING_URL)],
   },
   {
     id: 'origenes', anchor: 'productos', script: 'Un origen', title: 'para cada taza',
     kicker: 'Brasil, Colombia, Perú y Prestige', description: '',
-    actions: [action('Ver todos los cafés', SHOP)],
+    actions: [action('Ver todos los cafés', MEETING_URL)],
   },
   {
     id: 'reunion', anchor: 'reunion', script: 'Lo que sigue', title: 'en una reunión',
     kicker: '', description: 'Agendemos una reunión y te mostramos la presentación completa del sitio.',
-    actions: [action('Agendar reunión', `mailto:${EMAIL}?subject=Reuni%C3%B3n%20sobre%20Cabrales`)],
+    actions: [action('Agendar reunión', MEETING_URL)],
   },
 ];
 

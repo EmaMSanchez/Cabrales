@@ -32,7 +32,7 @@ El token Preview y una firma vigente habilitan el iframe del Visual Editor. No s
 
 ### Enlaces y material a validar
 
-- «Agendar reunión» abre por ahora un correo a `cafe@cabrales.com`. Para una agenda real, reemplazá el enlace de la escena Reunión por la URL aprobada.
+- «Agendar reunión» abre la [agenda de Google Calendar](https://calendar.app.google/fWfSwkGHmjWQB5H1A). Los botones «Comprar» de las cuatro tarjetas conservan sus enlaces a la tienda.
 - Las cuatro fotos de producto se extrajeron del mock recibido. Reemplazalas en los campos `image` por packshots oficiales si se entregan. Los botones de compra apuntan a las fichas de la tienda.
 - Privacidad y términos se muestran en el footer cuando se configuran sus enlaces aprobados. No hay analítica, formularios propios ni cookies de seguimiento.
 
