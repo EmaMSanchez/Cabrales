@@ -211,7 +211,7 @@ export function homeContent(raw?: Blok) {
     meta: {
       title: text(blok?.meta_title, DEFAULT_TITLE),
       description: text(blok?.meta_description, DEFAULT_DESCRIPTION),
-      image: asset(blok?.meta_image, art('cabrales-social.jpg')),
+      image: asset(blok?.meta_image, art('cabrales-social-v2.jpg')),
     },
     footer: {
       tagline: text(blok?.footer_tagline, 'Somos apasionados. Somos Cabrales.'),

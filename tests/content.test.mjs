@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import sharp from 'sharp';
 import { HOME_SLUG, PRODUCT_BLOCK, SCENE_BLOCK, homeContent, resolveHomeBlock, safeHref } from '../src/lib/content.ts';
 import { isSignedPreview } from '../src/lib/preview.ts';
 import { DEFAULT_MARKS, SCENE_IDS, SCROLL_STOP, filmTime, originsCardEntry, readableStop, sceneAt, scenePose } from '../src/lib/timeline.ts';
@@ -39,6 +40,16 @@ test('los botones previstos de escenas y menú apuntan a la agenda sin cambiar V
   assert.deepEqual(products.map(({ link }) => link), ['brasil', 'colombia', 'peru', 'prestige'].map((id) => ({
     label: 'Comprar', href: `https://tienda.cabrales.com/productos/cafe-tostado-molido-${id}/`,
   })));
+});
+
+test('la imagen para compartir es un JPEG de 1200 × 630 y Storyblok puede reemplazarla', async () => {
+  const { src } = homeContent().meta.image;
+  assert.equal(src, '/media/cabrales-social-v2.jpg');
+  const file = await readFile(new URL(`../public${src}`, import.meta.url));
+  const { width, height, format } = await sharp(file).metadata();
+  assert.deepEqual({ width, height, format }, { width: 1200, height: 630, format: 'jpeg' });
+  const editorial = homeContent({ component: HOME_SLUG, meta_image: { filename: 'https://a.storyblok.com/social.jpg' } });
+  assert.equal(editorial.meta.image.src, 'https://a.storyblok.com/social.jpg');
 });
 
 test('Storyblok puede cambiar el texto, la foto, los enlaces y los dos montajes por separado', () => {
