@@ -23,9 +23,7 @@ export interface Scene {
 }
 
 const STORE = 'https://tienda.cabrales.com';
-const SITE = 'https://www.cabrales.com';
 const MEETING_URL = 'https://calendar.app.google/fWfSwkGHmjWQB5H1A';
-const HISTORY = `${SITE}/sobre-cabrales/`;
 const SHOP = `${STORE}/cafe-molido/`;
 const EMAIL = 'cafe@cabrales.com';
 
@@ -203,9 +201,9 @@ export function homeContent(raw?: Blok) {
     },
     hint: text(blok?.scroll_hint, 'Deslizá para descubrir'),
     navigation: [
-      action(text(blok?.products_label, 'Productos'), link(blok?.products_link, '#productos')),
-      action(text(blok?.about_label, 'Sobre Cabrales'), link(blok?.about_link, HISTORY)),
-      action(text(blok?.locations_label, 'Locales'), link(blok?.locations_link, `${SITE}/locales/`)),
+      action(text(blok?.products_label, 'Productos'), link(blok?.products_link, MEETING_URL)),
+      action(text(blok?.about_label, 'Sobre Cabrales'), link(blok?.about_link, MEETING_URL)),
+      action(text(blok?.locations_label, 'Locales'), link(blok?.locations_link, MEETING_URL)),
       action(text(blok?.store_label, 'Tienda online'), link(blok?.store_link, `${STORE}/`)),
     ],
     scenes: SCENE_IDS.map((id, index) => sceneFor(id, index, rows)),

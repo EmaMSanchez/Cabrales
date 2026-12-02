@@ -18,7 +18,7 @@ test('las cinco escenas y los cuatro cafés tienen fallback sin Storyblok', () =
   assert.equal(baseline.scenes.at(-1).actions[0].label, 'Agendar reunión');
 });
 
-test('solo los seis botones previstos apuntan a la agenda; se conservan los accesos a productos y tienda', () => {
+test('los botones previstos de escenas y menú apuntan a la agenda sin cambiar Ver productos, tienda ni tarjetas', () => {
   const { scenes, navigation, products } = homeContent();
   const meeting = 'https://calendar.app.google/fWfSwkGHmjWQB5H1A';
   assert.deepEqual(scenes.flatMap(({ id, actions }) => actions.map(({ label, href }) => [id, label, href])), [
@@ -31,9 +31,9 @@ test('solo los seis botones previstos apuntan a la agenda; se conservan los acce
     ['reunion', 'Agendar reunión', meeting],
   ]);
   assert.deepEqual(navigation.map(({ label, href }) => [label, href]), [
-    ['Productos', '#productos'],
-    ['Sobre Cabrales', 'https://www.cabrales.com/sobre-cabrales/'],
-    ['Locales', 'https://www.cabrales.com/locales/'],
+    ['Productos', meeting],
+    ['Sobre Cabrales', meeting],
+    ['Locales', meeting],
     ['Tienda online', 'https://tienda.cabrales.com/'],
   ]);
   assert.deepEqual(products.map(({ link }) => link), ['brasil', 'colombia', 'peru', 'prestige'].map((id) => ({
